@@ -1,0 +1,18 @@
+# Dependências instaladas (muito pesado, não vai pro repo)
+node_modules/
+
+# Variáveis de ambiente — NUNCA commitar isso, tem senhas!
+.env
+.env.local
+.env.production
+
+# Build compilado pelo TypeScript (gerado automaticamente)
+dist/
+
+# Logs de erro
+*.log
+npm-debug.log*
+
+# Arquivos do editor (configuração pessoal de cada dev)
+.vscode/
+.DS_Store
