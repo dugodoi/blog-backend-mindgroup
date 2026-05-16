@@ -2,6 +2,8 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import morgan from 'morgan';
+import authRoutes from './routes/auth.routes';
+import articleRoutes from './routes/article.routes';
 
 const app= express();
 const PORT= process.env.PORT || 3333;
@@ -13,6 +15,9 @@ app.use(express.json());
 app.get('/', (_req, res) => {
   res.json({ message: 'API do Blog Mind Group funcionando!' });
 });
+
+app.use('/auth', authRoutes);
+app.use('/articles', articleRoutes);
 
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);
