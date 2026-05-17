@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import authRoutes from './routes/auth.routes';
 import articleRoutes from './routes/article.routes';
 import commentRoutes from './routes/comment.routes';
+import userRoutes from './routes/user.routes';
 
 const app= express();
 const PORT= process.env.PORT || 3333;
@@ -20,6 +21,7 @@ app.get('/', (_req, res) => {
 app.use('/auth', authRoutes);
 app.use('/articles', articleRoutes);
 app.use('/comments', commentRoutes);
+app.use('/users', userRoutes);
 
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);
