@@ -103,7 +103,7 @@ export async function createArticle(data: ArticleData, authorId: number) {
       content: data.content,
       category: data.category,
       tags: data.tags,
-      bannerImage: data.bannerImage,
+      bannerImage: data.bannerImage as any,
       authorId,
     },
     select: { id: true, title: true, summary: true, category: true, tags: true, createdAt: true },
@@ -123,7 +123,7 @@ export async function updateArticle(id: number, data: Partial<ArticleData>, user
       ...(data.content !== undefined && { content: data.content }),
       ...(data.category !== undefined && { category: data.category }),
       ...(data.tags !== undefined && { tags: data.tags }),
-      ...(data.bannerImage !== undefined && { bannerImage: data.bannerImage }),
+      ...(data.bannerImage !== undefined && { bannerImage: data.bannerImage as any }),
     },
     select: { id: true, title: true, summary: true, category: true, tags: true, updatedAt: true },
   });
